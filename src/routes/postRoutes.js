@@ -1,5 +1,5 @@
 // ============================================================
-// 📁 src/routes/postRoutes.js  (UPDATED with Zod validation)
+// 📁 src/routes/postRoutes.js
 // ============================================================
 
 const express = require("express");
@@ -16,32 +16,25 @@ const {
   listPostsQuerySchema,
 } = require("../validators/postValidator");
 
-// GET /api/posts/stats
+// ── Stats / analytics first (before /:id catches them) ──────
 router.get("/stats", postController.getPostStats);
+router.get("/analytics", postController.getAdvancedAnalytics);
+router.get("/search/advanced", postController.advancedSearch);
 
-// GET /api/posts?page=1&limit=10&search=mongoose&tag=nodejs
+// ── Standard CRUD ────────────────────────────────────────────
 router.get("/", validate(listPostsQuerySchema), postController.getAllPosts);
-
-// GET /api/posts/:id
 router.get("/:id", validate(postIdParamSchema), postController.getPostById);
-
-// POST /api/posts
 router.post("/", validate(createPostSchema), postController.createPost);
-
-// PUT /api/posts/:id
 router.put("/:id", validate(updatePostSchema), postController.updatePost);
-
-// DELETE /api/posts/:id
 router.delete("/:id", validate(postIdParamSchema), postController.deletePost);
 
-// POST /api/posts/:id/comments
+// ── Nested resources ─────────────────────────────────────────
 router.post(
   "/:id/comments",
   validate(addCommentSchema),
   postController.addComment,
 );
-
-// POST /api/posts/:id/like
+router.delete("/:id/comments/:commentId", postController.deleteComment);
 router.post("/:id/like", validate(toggleLikeSchema), postController.toggleLike);
 
 module.exports = router;
