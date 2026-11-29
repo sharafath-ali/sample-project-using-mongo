@@ -10,24 +10,13 @@ const L1 = require("../concepts/level1Principles");
 // ════════════════════════════════════════════════════════════
 
 exports.dryKissYagni = (req, res) => {
-  const {
-    title = "Backend Design Principles!",
-    price = 1000,
-    qty = 2,
-    discountPct = 10,
-  } = req.body;
+  const { title = "Backend Design Principles!", price = 1000, qty = 2, discountPct = 10 } = req.body;
   res.json({
     level: "Level 1",
     principles: ["DRY", "KISS", "YAGNI"],
     dryInvoice: L1.calculateInvoice({ price, qty, discountPct }),
     kissSlug: L1.createSlug(title),
-    yagniUserDto: L1.toPublicUser({
-      id: 1,
-      name: "Shara",
-      role: "admin",
-      internalHash: "secret",
-      unusedField: true,
-    }),
+    yagniUserDto: L1.toPublicUser({ id: 1, name: "Shara", role: "admin", internalHash: "secret", unusedField: true }),
   });
 };
 
@@ -40,14 +29,7 @@ exports.dryKissYagni = (req, res) => {
 // Benefit: You can change tax rules or response format independently without breaking each other.
 exports.separationOfConcerns = (req, res) => {
   const check = L1.validateOrderInput(req.body);
-  if (!check.valid)
-    return res
-      .status(400)
-      .json({
-        level: "Level 1",
-        concept: "Separation of Concerns",
-        errors: check.errors,
-      });
+  if (!check.valid) return res.status(400).json({ level: "Level 1", concept: "Separation of Concerns", errors: check.errors });
   const pricing = L1.computeOrderPricing(req.body);
   const formatted = L1.formatOrderResponse(pricing);
   res.json({
@@ -59,17 +41,11 @@ exports.separationOfConcerns = (req, res) => {
 };
 
 exports.cohesionAndCoupling = (req, res) => {
-  const {
-    item = "Keyboard",
-    price = 2500,
-    recipient = "shara@example.com",
-  } = req.body;
+  const { item = "Keyboard", price = 2500, recipient = "shara@example.com" } = req.body;
   const tokenHelper = new L1.TokenHelper();
   const token = tokenHelper.sign({ user: recipient });
   // Low coupling: inject any notifier without changing CheckoutService
-  const mockNotifier = {
-    send: (to, msg) => ({ deliveredTo: to, msg, via: "InjectedNotifier" }),
-  };
+  const mockNotifier = { send: (to, msg) => ({ deliveredTo: to, msg, via: "InjectedNotifier" }) };
   const checkout = new L1.CheckoutService(mockNotifier);
 
   res.json({
