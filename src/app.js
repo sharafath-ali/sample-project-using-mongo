@@ -9,6 +9,7 @@ const errorHandler = require("./middleware/errorHandler");
 const userRoutes    = require("./routes/userRoutes");
 const postRoutes    = require("./routes/postRoutes");
 const patternRoutes = require("./routes/patternRoutes");
+const conceptRoutes = require("./routes/conceptRoutes");
 
 const app = express();
 
@@ -20,6 +21,7 @@ app.use(express.urlencoded({ extended: true })); // parse form data
 app.use("/api/users",    userRoutes);
 app.use("/api/posts",    postRoutes);
 app.use("/api/patterns", patternRoutes); // ← Design Pattern demos (new)
+app.use("/api/concepts", conceptRoutes); // ← Level 1-4 Backend Concepts (new)
 
 // ── Health Check ────────────────────────────────────────────
 app.get("/", (req, res) => {
