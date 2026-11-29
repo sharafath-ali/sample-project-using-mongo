@@ -6,8 +6,9 @@
 const express = require("express");
 const errorHandler = require("./middleware/errorHandler");
 
-const userRoutes = require("./routes/userRoutes");
-const postRoutes = require("./routes/postRoutes");
+const userRoutes    = require("./routes/userRoutes");
+const postRoutes    = require("./routes/postRoutes");
+const patternRoutes = require("./routes/patternRoutes");
 
 const app = express();
 
@@ -16,8 +17,9 @@ app.use(express.json()); // parse JSON request bodies
 app.use(express.urlencoded({ extended: true })); // parse form data
 
 // ── Routes ─────────────────────────────────────────────────
-app.use("/api/users", userRoutes);
-app.use("/api/posts", postRoutes);
+app.use("/api/users",    userRoutes);
+app.use("/api/posts",    postRoutes);
+app.use("/api/patterns", patternRoutes); // ← Design Pattern demos (new)
 
 // ── Health Check ────────────────────────────────────────────
 app.get("/", (req, res) => {
